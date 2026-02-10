@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine?</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 25px 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    img {
+      width: 200px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    .yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background-color: #ddd;
+    }
+
+    p {
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1 id="title">Will you be my valentine? 💘</h1>
+
+    <img id="gif"
+      src="https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif"
+      alt="anime gif"
+    >
+
+    <p id="message"></p>
+
+    <button class="yes" onclick="yesClicked()">Yes 💖</button>
+    <button class="no" onclick="noClicked()">No 💔</button>
+  </div>
+
+  <script>
+    const sadGifs = [
+      "https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif",
+      "https://media.giphy.com/media/OPU6wzx8JrHna/giphy.gif",
+      "https://media.giphy.com/media/ISOckXUybVfQ4/giphy.gif",
+      "https://media.giphy.com/media/3ohzdYJK1wAdPWVk88/giphy.gif"
+    ];
+
+    const sadMessages = [
+      "Oh... that hurts 😢",
+      "Please think about it 🥺",
+      "My heart is breaking 💔",
+      "I’ll wait for you... 😭"
+    ];
+
+    let noCount = 0;
+
+    // Romantic music (starts on Yes)
+    const music = new Audio(
+      "https://cdn.pixabay.com/download/audio/2022/03/15/audio_0e3b7f1a07.mp3"
+    );
+    music.loop = true;
+
+    function noClicked() {
+      const gif = document.getElementById("gif");
+      const message = document.getElementById("message");
+
+      gif.src = sadGifs[noCount % sadGifs.length];
+      message.textContent = sadMessages[noCount % sadMessages.length];
+
+      noCount++;
+    }
+
+    function yesClicked() {
+      music.play();
+      document.body.innerHTML = `
+        <div class="card">
+          <h1>YAY!!! 💕🥰</h1>
+          <img 
+            src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+            style="width:220px; border-radius:15px;"
+          >
+          <p>You are officially my Valentine ❤️</p>
+          <p>I love you 😘</p>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
